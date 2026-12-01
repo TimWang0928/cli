@@ -1,0 +1,69 @@
+Claude-assisted clone audit - HTTPie 3.2.4 (commit 2105caa), 78 files under httpie/
+
+$ python3 clone_scan.py repo 25 exact   (exact token match, Python tokenizer, minimum 25 tokens)
+mode=exact K=25 groups=11
+51 httpie/core.py:86-96 | httpie/core.py:104-114
+44 httpie/cli/argparser.py:59-63 | httpie/cli/argparser.py:580-584
+33 httpie/cli/argparser.py:97-102 | httpie/cli/argparser.py:159-164
+33 httpie/output/lexers/metadata.py:39-43 | httpie/output/lexers/metadata.py:50-54
+30 httpie/core.py:146-149 | httpie/manager/__main__.py:32-32
+30 httpie/output/formatters/headers.py:4-8 | httpie/output/formatters/json.py:6-10 | httpie/output/formatters/xml.py:53-57
+29 httpie/cli/argparser.py:90-97 | httpie/cli/argparser.py:151-158
+29 httpie/output/ui/rich_progress.py:62-65 | httpie/output/ui/rich_progress.py:97-100
+28 httpie/cli/argparser.py:431-438 | httpie/cli/argparser.py:459-464
+25 httpie/context.py:132-135 | httpie/plugins/manager.py:118-121
+25 httpie/output/ui/rich_progress.py:14-16 | httpie/output/ui/rich_progress.py:63-65 | httpie/output/ui/rich_progress.py:98-100
+
+$ python3 clone_scan.py repo 40 norm    (identifiers and literals abstracted, minimum 40 tokens; selected lines reviewed by hand)
+80 httpie/legacy/v3_1_0_session_cookie_format.py:57-77 | httpie/legacy/v3_2_0_session_header_format.py:39-60
+66 httpie/legacy/v3_1_0_session_cookie_format.py:2-42 | httpie/legacy/v3_2_0_session_header_format.py:1-32
+53 httpie/manager/cli.py:63-81 | httpie/manager/cli.py:72-90
+50 httpie/output/formatters/headers.py:1-10 | httpie/output/formatters/json.py:3-12
+45 httpie/output/lexers/http.py:87-95 | httpie/output/lexers/metadata.py:46-57
+44 httpie/output/lexers/http.py:77-86 | httpie/output/lexers/metadata.py:45-55
+
+--- httpie/manager/cli.py lines 61-88
+    'install': [
+        'Install the given targets from PyPI '
+        'or from a local paths.',
+        {
+            'dest': 'targets',
+            'metavar': 'TARGET',
+            'nargs': Qualifiers.ONE_OR_MORE,
+            'help': 'targets to install'
+        }
+    ],
+    'upgrade': [
+        'Upgrade the given plugins',
+        {
+            'dest': 'targets',
+            'metavar': 'TARGET',
+            'nargs': Qualifiers.ONE_OR_MORE,
+            'help': 'targets to upgrade'
+        }
+    ],
+    'uninstall': [
+        'Uninstall the given HTTPie plugins.',
+        {
+            'dest': 'targets',
+            'metavar': 'TARGET',
+            'nargs': Qualifiers.ONE_OR_MORE,
+            'help': 'targets to install'
+        }
+    ],
+--- httpie/output/lexers/http.py lines 89-95
+            (r'(.*?)( *)(:)( *)(.+)', pygments.lexer.bygroups(
+                pygments.token.Name.Attribute,  # Name
+                pygments.token.Text,
+                pygments.token.Operator,  # Colon
+                pygments.token.Text,
+                pygments.token.String  # Value
+            ))
+--- httpie/output/lexers/metadata.py lines 50-56
+                r'(.*?)( *)(:)( *)(.+)', pygments.lexer.bygroups(
+                    pygments.token.Name.Decorator,  # Name
+                    pygments.token.Text,
+                    pygments.token.Operator,  # Colon
+                    pygments.token.Text,
+                    pygments.token.Text  # Value
+                )
